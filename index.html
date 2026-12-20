@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>배우자교실 작품 도감</title>
+<meta name="claude:search" content="초등교사 배우자교실이 만든 역사 게임, 학급도구, 업무도구와 출간한 책, 방송 출연을 모아 둔 포트폴리오 페이지입니다. 오락실 게임 도감처럼 작품 카드를 눌러 설명을 보고 실행 링크로 이동하며, 책은 나무 책장에 진열되어 있습니다. 교육용 웹앱 포트폴리오, 교사 작가 소개 페이지라고도 부릅니다.">
+<meta name="description" content="배려하는 우리, 자주적인 교실 — 배우자교실이 만든 게임·학급도구·업무도구와 책, 방송 출연을 모은 작품 도감">
+<meta name="theme-color" content="#0e1533">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&family=Press+Start+2P&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="lock">
+
+<!-- 로고 인트로: 약 2.6초, 누르면 건너뜀 -->
+<div id="intro" role="presentation">
+  <img src="assets/logo.webp" alt="배우자교실 — 배려하는 우리 자주적인 교실" width="1600" height="714">
+  <p>화면을 누르면 건너뜁니다</p>
+</div>
+
+<header class="topbar">
+  <a class="brand" href="#top" aria-label="배우자교실 첫 화면">
+    <span class="c-g">배</span><span class="c-y">우</span><span class="c-r">자</span><span class="c-b">교실</span>
+  </a>
+  <nav aria-label="주요 메뉴">
+    <a href="#works">작품 도감</a>
+    <a href="#shelf">책장</a>
+    <a href="#about">프로필</a>
+  </nav>
+  <div class="social">
+    <a id="lnk-yt" href="#" target="_blank" rel="noopener">유튜브</a>
+    <a id="lnk-ig" href="#" target="_blank" rel="noopener">인스타그램</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="hero-copy">
+      <h1><span class="line1" aria-label="배우자교실"><i class="c-g">배</i><i class="c-y">우</i><i class="c-r">자</i><i class="c-b">교실</i></span><span class="line2">작품 도감</span></h1>
+      <p class="acro" aria-label="배우자교실은 배려하는 우리, 자주적인 교실의 줄임말입니다">
+        <span class="acro-eq">배우자교실 =</span>
+        <span class="acro-chip c-g"><b>배</b>려하는</span>
+        <span class="acro-chip c-y"><b>우</b>리</span>
+        <span class="acro-chip c-r"><b>자</b>주적인</span>
+        <span class="acro-chip c-b"><b>교실</b></span>
+      </p>
+      <p class="lead" id="hero-lead"></p>
+      <ul class="hud" id="hud" aria-label="수록 현황"></ul>
+      <div class="cta">
+        <a class="btn btn-y" href="#works">작품 보러 가기</a>
+        <a class="btn btn-w" href="#shelf">책장 구경하기</a>
+      </div>
+    </div>
+    <div class="hero-stage" aria-hidden="true">
+      <p class="bubble">도감을 펼쳐 볼까요?</p>
+      <img class="hero-char" src="assets/character.webp" alt="" width="446" height="1000">
+      <div class="platform"></div>
+    </div>
+  </section>
+
+  <section id="works" class="section">
+    <div class="section-head">
+      <h2>작품 도감</h2>
+      <p>수업에서 시작해 교실로 돌아가는 웹앱들입니다. 카드를 누르면 어떤 작품인지와 수업 연계가 열립니다.</p>
+    </div>
+    <div class="filters" id="filters" role="group" aria-label="작품 분류"></div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section id="shelf" class="section">
+    <div class="section-head">
+      <h2>콘텐츠 책장</h2>
+      <p>직접 쓴 책과 출연한 방송을 꽂아 두었어요. 눈에 들어오는 것을 눌러 보세요.</p>
+    </div>
+    <div class="cabinet">
+      <h3 class="shelf-title">내가 쓴 책</h3>
+      <div class="shelf-wrap">
+        <div class="shelf-row" id="books"></div>
+        <div class="plank"></div>
+      </div>
+      <h3 class="shelf-title">방송 출연</h3>
+      <div class="shelf-wrap">
+        <div class="shelf-row tapes" id="tapes"></div>
+        <div class="plank"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="section">
+    <div class="section-head">
+      <h2>교사 프로필</h2>
+    </div>
+    <div class="status">
+      <div class="status-pic"><div class="stats" id="stats"></div><img aria-hidden="true" src="assets/character.webp" alt="" loading="lazy" width="446" height="1000"></div>
+      <div class="status-body">
+        <p class="status-name" id="status-name"></p>
+        <p class="status-intro" id="status-intro"></p>
+        <dl id="bio"></dl>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <img src="assets/logo.webp" alt="배우자교실" width="320" height="143" loading="lazy">
+  <p class="foot-acro" aria-label="배우자교실: 배려하는 우리, 자주적인 교실"><span class="c-g">배</span>려하는 <span class="c-y">우</span>리, <span class="c-r">자</span>주적인 <span class="c-b">교실</span></p>
+  <p>© 배우자교실. 이 페이지의 작품과 이미지의 저작권은 제작자에게 있습니다.</p>
+  <p class="foot-links"><a id="ft-yt" href="#" target="_blank" rel="noopener">유튜브 @bwj_class</a><a id="ft-ig" href="#" target="_blank" rel="noopener">인스타그램 @bwj_class</a></p>
+</footer>
+
+<dialog id="dlg" aria-labelledby="dlg-title">
+  <button class="dlg-close" id="dlg-close" aria-label="닫기">닫기</button>
+  <div id="dlg-body"></div>
+</dialog>
+
+<script src="works.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
